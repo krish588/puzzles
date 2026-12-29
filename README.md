@@ -22,6 +22,6 @@ npm run preview
 
 ## GitHub Pages
 
-Pushing to `main` runs `.github/workflows/deploy.yml`, builds the app, and publishes the `dist/` directory to GitHub Pages.
+Before the first deployment, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. Pushing to `main` then runs `.github/workflows/deploy.yml`, builds the app, and publishes the `dist/` directory.
 
 The project page URL is <https://krish588.github.io/puzzles/>.
