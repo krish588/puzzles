@@ -13,41 +13,38 @@ export const PAIRS = [
   {a:'Indica',b:'Megasthenes',fact:'Megasthenes, a Greek ambassador at the court of Chandragupta Maurya, wrote Indica. The original text is lost, but fragments survive in later classical works.',tag:'Mauryas'}
 ];
 
-export const MAX_LEVEL = 300;
 export const LEVELS_PER_PAGE = 20;
+export const ALL_LEVELS_UNLOCKED = true;
+export const PAIRS_PER_PUZZLE = 8;
+export const BOARD_COLUMNS = 4;
 
-const CHAPTERS = [
-  {name:'Ancient Empires',tags:['Mauryas','Guptas']},
-  {name:'Learning & Literature',tags:['Literature','Kashmir']},
-  {name:'Early Medieval India',tags:['Chalukyas','Early Medieval','Administration']},
-  {name:'Southern Kingdoms',tags:['Cholas','Vijayanagara']},
-  {name:'Society & Statecraft',tags:['Society','Administration','Early Medieval']}
-];
-
-export function getLevelDetails(level) {
-  const chapterNumber = Math.floor((level - 1) / 10) + 1;
-  const chapter = CHAPTERS[(chapterNumber - 1) % CHAPTERS.length];
-  const pairCount = Math.min(3 + Math.floor((level - 1) / 25), PAIRS.length);
-  const pairIndices = PAIRS
-    .map((pair, index) => chapter.tags.includes(pair.tag) ? index : -1)
-    .filter(index => index !== -1);
-
-  for (let index = 0; pairIndices.length < pairCount && index < PAIRS.length; index += 1) {
-    if (!pairIndices.includes(index)) pairIndices.push(index);
-  }
-
-  return {
-    chapter,
-    chapterNumber,
-    pairIndices: pairIndices.slice(0, pairCount),
-    lives: Math.max(2, 5 - Math.floor((level - 1) / 60)),
-    columns: pairCount <= 5 ? 4 : 5
-  };
+export function getPuzzleCount(sheets) {
+  return sheets.reduce((total,sheet)=>total+Math.ceil(sheet.pairs.length/PAIRS_PER_PUZZLE),0);
 }
 
-export function makeBoard(pairIndices, columns) {
+export function getPuzzleDetails(sheets,level) {
+  let firstLevel=1;
+  for (const sheet of sheets) {
+    const puzzlesInSheet=Math.ceil(sheet.pairs.length/PAIRS_PER_PUZZLE);
+    if (level>=firstLevel&&level<firstLevel+puzzlesInSheet) {
+      const puzzleNumber=level-firstLevel+1;
+      const startIndex=(puzzleNumber-1)*PAIRS_PER_PUZZLE;
+      return {
+        sheetName:sheet.name,
+        puzzleNumber,
+        puzzlesInSheet,
+        isLastInSheet:puzzleNumber===puzzlesInSheet,
+        pairs:sheet.pairs.slice(startIndex,startIndex+PAIRS_PER_PUZZLE)
+      };
+    }
+    firstLevel+=puzzlesInSheet;
+  }
+  return null;
+}
+
+export function makeBoard(pairIndices, columns, pairPool=PAIRS) {
   const tiles = pairIndices.flatMap(index => {
-    const pair = PAIRS[index];
+    const pair = pairPool[index];
     return [
       {id:`${index}-a`,label:pair.a,pair:index,tag:pair.tag},
       {id:`${index}-b`,label:pair.b,pair:index,tag:pair.tag}
