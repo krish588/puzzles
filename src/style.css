@@ -72,6 +72,9 @@ button:focus-visible,input:focus-visible{outline:3px solid #293454;outline-offse
 .puzzle-level{font:700 16px 'Fredoka',sans-serif;letter-spacing:.5px;color:#293454}
 .puzzle-level span{font:800 10px 'Nunito',sans-serif;color:#737d96}
 .puzzle-main{width:min(100% - 24px,700px);margin:0 auto;padding:8px 0 28px}
+.fact-panel{margin-bottom:12px;padding:10px 14px;border:1px solid var(--palette-border);border-left:4px solid var(--palette-teal);border-radius:14px;background:var(--palette-surface);box-shadow:0 4px 12px rgba(36,54,62,.06)}
+.fact-panel>span{font-size:9px;font-weight:900;letter-spacing:1.2px;color:var(--palette-teal)}
+.fact-panel p{margin:4px 0 0;color:var(--palette-ink);font-size:12px;line-height:1.5;font-weight:700}
 .puzzle-stats{display:grid;grid-template-columns:1fr 1.4fr;gap:11px;margin-bottom:14px}
 .puzzle-stat{min-height:70px;padding:11px 16px;border:3px solid #293454;border-radius:18px;box-shadow:0 5px 0 #293454;display:flex;align-items:center;justify-content:space-between}
 .score-stat{background:#ffe28c}

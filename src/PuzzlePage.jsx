@@ -9,6 +9,7 @@ export default function PuzzlePage({level, levelCount, sheets, onBack, onLevelCo
   const maxLives=5;
   const [board, setBoard] = useState(()=>makeBoard(pairIndices,BOARD_COLUMNS,levelPairs));
   const [selected, setSelected] = useState([]);
+  const [selectedFact, setSelectedFact] = useState(null);
   const [matched, setMatched] = useState([]);
   const [lives, setLives] = useState(maxLives);
   const [score, setScore] = useState(0);
@@ -25,6 +26,7 @@ export default function PuzzlePage({level, levelCount, sheets, onBack, onLevelCo
     window.clearTimeout(completionTimer.current);
     setBoard(makeBoard(pairIndices,BOARD_COLUMNS,levelPairs));
     setSelected([]);
+    setSelectedFact(null);
     setMatched([]);
     setLives(maxLives);
     setScore(0);
@@ -39,6 +41,7 @@ export default function PuzzlePage({level, levelCount, sheets, onBack, onLevelCo
 
   function choose(tile) {
     if(gameOver||matched.includes(tile.pair)||selected.some(item=>item.id===tile.id))return;
+    setSelectedFact(tile.pair);
     if(selected.length===0){setSelected([tile]);return;}
     const first=selected[0];
     setSelected([first,tile]);
@@ -66,6 +69,10 @@ export default function PuzzlePage({level, levelCount, sheets, onBack, onLevelCo
       <button className="icon-btn" onClick={restart} aria-label="Restart level" title="Restart level"><RotateCcw size={17}/></button>
     </header>
     <main className="puzzle-main">
+      <aside className="fact-panel" aria-live="polite">
+        <span>FACT</span>
+        <p>{selectedFact===null?'Select a tile to reveal its historical fact.':levelPairs[selectedFact].fact||'No fact provided for this pair.'}</p>
+      </aside>
       <section className="puzzle-stats" aria-label="Score and lives">
         <div className="puzzle-stat score-stat"><span>SCORE</span><strong>{score}</strong></div>
         <div className="puzzle-stat lives-stat"><span>LIVES</span><div className="hearts">{Array.from({length:maxLives},(_,index)=><Heart key={index} size={21} fill={index<lives?'currentColor':'none'} className={index<lives?'alive':'lost'}/>)}</div></div>
