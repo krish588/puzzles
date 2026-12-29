@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Nunito:wght@400;500;600;700;800;900&display=swap');
 
 :root{font-family:'Nunito',sans-serif;color:#293454;background:#fff3d4;font-synthesis:none;text-rendering:optimizeLegibility}
 *{box-sizing:border-box}
@@ -128,10 +128,35 @@ button:focus-visible,input:focus-visible{outline:3px solid #293454;outline-offse
   --palette-success:#39745f;
   --palette-success-soft:#e1ede6;
   --palette-warning:#f4eddc;
+  color-scheme:light;
+  color:var(--palette-ink);
+  background:var(--palette-canvas)
+}
+:root[data-theme='dark']{
+  --palette-ink:#e7efed;
+  --palette-muted:#b2bfbd;
+  --palette-muted-light:#91a19e;
+  --palette-canvas:#111a1d;
+  --palette-surface:#1d292d;
+  --palette-border:#35464a;
+  --palette-border-strong:#596b6e;
+  --palette-teal:#79b9ac;
+  --palette-teal-dark:#28675f;
+  --palette-teal-soft:#263e3b;
+  --palette-sand:#3b3428;
+  --palette-blue:#27383d;
+  --palette-sage:#293a32;
+  --palette-lilac:#37343e;
+  --palette-rose:#3b302f;
+  --palette-success:#8bc2a3;
+  --palette-success-soft:#263b32;
+  --palette-warning:#3b3528;
+  color-scheme:dark;
   color:var(--palette-ink);
   background:var(--palette-canvas)
 }
 body{background:linear-gradient(145deg,#f6f8f6 0%,#edf2f0 54%,#e9efef 100%);color:var(--palette-ink)}
+:root[data-theme='dark'] body{background:linear-gradient(145deg,#111a1d 0%,#162125 54%,#192629 100%)}
 button:focus-visible,input:focus-visible{outline:3px solid var(--palette-teal);outline-offset:3px}
 .panel,.login-card{background:var(--palette-surface);border:1px solid var(--palette-border);box-shadow:0 12px 32px rgba(36,54,62,.08)}
 .page-topbar{border-bottom:1px solid var(--palette-border)}
@@ -147,14 +172,14 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--palette-teal);o
 .login-card>p,.levels-heading p,.unlocked-count,.player-controls,.level-pagination{color:var(--palette-muted)}
 .login-form input{border:1px solid var(--palette-border-strong);background:var(--palette-surface);color:var(--palette-ink)}
 .login-form input::placeholder{color:var(--palette-muted-light)}
-.sheet-warning{background:var(--palette-warning);border:1px solid #d8c99f;color:var(--palette-ink)}
+.sheet-warning{background:var(--palette-warning);border:1px solid var(--palette-border-strong);color:var(--palette-ink)}
 .level-tile{background:var(--palette-blue);border:1px solid var(--palette-border);color:var(--palette-ink);box-shadow:0 4px 12px rgba(36,54,62,.08)}
 .level-tile:nth-child(4n+2){background:var(--palette-sand)}
 .level-tile:nth-child(4n+3){background:var(--palette-sage)}
 .level-tile:nth-child(4n){background:var(--palette-lilac)}
 .level-tile:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(36,54,62,.12);filter:none}
 .level-tile.current{outline:2px solid var(--palette-teal);outline-offset:2px}
-.level-tile.locked{background:#e8ecea;color:var(--palette-muted-light);border-color:var(--palette-border);box-shadow:none}
+.level-tile.locked{background:var(--palette-surface);color:var(--palette-muted-light);border-color:var(--palette-border);box-shadow:none}
 .level-tile small,.level-tile-meta{color:var(--palette-muted)}
 .current-tag{color:var(--palette-teal)}
 .player-controls strong{color:var(--palette-ink)}
@@ -166,7 +191,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--palette-teal);o
 .hearts .lost{color:#c6cecb}
 .puzzle-board-panel{background:var(--palette-surface);border:1px solid var(--palette-border);box-shadow:0 12px 30px rgba(36,54,62,.08)}
 .progress-line{color:var(--palette-muted)}
-.progress-track{background:#fff;border:1px solid var(--palette-border-strong)}
+.progress-track{background:var(--palette-surface);border:1px solid var(--palette-border-strong)}
 .progress-fill{background:var(--palette-teal)}
 .tile{background:var(--palette-blue);border:1px solid var(--palette-border-strong);color:var(--palette-ink);box-shadow:0 3px 8px rgba(36,54,62,.08)}
 .tile:nth-child(4n+2){background:var(--palette-sand)}
@@ -179,8 +204,69 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--palette-teal);o
 .tile.matched{background:var(--palette-success-soft);border-color:var(--palette-success);box-shadow:0 3px 8px rgba(57,116,95,.12)}
 .tile.matched small{color:var(--palette-success)}
 .tile-empty{background:rgba(36,54,62,.025);border:1px dashed var(--palette-border-strong)}
-.message{background:#edf1ef;border:1px solid var(--palette-border);color:var(--palette-ink)}
+.message{background:var(--palette-blue);border:1px solid var(--palette-border);color:var(--palette-ink)}
 .message>svg{color:var(--palette-teal)}
 .message.result{background:var(--palette-sand)}
 .message button{background:var(--palette-teal);color:#fff;border:1px solid var(--palette-teal);box-shadow:0 2px 6px rgba(40,108,102,.18)}
 .message button:hover{background:var(--palette-teal-dark)}
+.theme-toggle{position:fixed;right:22px;bottom:22px;z-index:20;display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--palette-border-strong);border-radius:999px;background:var(--palette-surface);color:var(--palette-ink);box-shadow:0 6px 18px rgba(36,54,62,.16);font-size:11px;font-weight:900;cursor:pointer;transition:transform .14s,box-shadow .14s}
+.theme-toggle:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(36,54,62,.2)}
+.theme-toggle svg{color:var(--palette-teal)}
+.levels-content{padding-bottom:88px}
+.puzzle-main{padding-bottom:88px}
+:root[data-theme='dark'] .tile-empty{background:rgba(255,255,255,.025)}
+:root[data-theme='dark'] .hearts{color:#d18c83}
+:root[data-theme='dark'] .hearts .lost{color:#52605f}
+:root[data-theme='dark'] .sheet-warning{border-color:var(--palette-border-strong)}
+:root[data-theme='dark'] .primary-button,:root[data-theme='dark'] .message button{background:var(--palette-teal-dark);border-color:var(--palette-teal-dark);color:#fff}
+:root[data-theme='dark'] .primary-button:hover,:root[data-theme='dark'] .message button:hover{background:#1e5049}
+@media(max-width:520px){.theme-toggle{right:12px;bottom:12px;padding:9px 12px;font-size:10px}}
+
+.tile.matched{animation:matched-tile-fade .65s ease-out forwards}
+@keyframes matched-tile-fade{
+  0%{opacity:1;transform:scale(1)}
+  22%{opacity:1;transform:scale(1.035)}
+  100%{opacity:0;transform:scale(.84);box-shadow:none}
+}
+
+:root{font-family:'Atkinson Hyperlegible','Nunito',sans-serif}
+body{line-height:1.5}
+.brand-name,.login-card h1,.levels-heading h1{font-family:'Nunito',sans-serif;line-height:1.16}
+.brand-name{font-size:16px;letter-spacing:.06em}
+.brand-sub{font-size:10px;letter-spacing:.08em}
+.primary-button,.level-tile strong,.puzzle-level,.puzzle-stat strong,.tile b{font-family:'Atkinson Hyperlegible','Nunito',sans-serif}
+.login-card>p{font-size:15px;line-height:1.65}
+.login-form label{font-size:12px}
+.login-form input{font-size:15px}
+.local-login-note{font-size:11px}
+.section-kicker,.eyebrow{font-size:11px;letter-spacing:.12em}
+.levels-heading p{font-size:14px;line-height:1.55}
+.unlocked-count,.player-controls,.level-pagination{font-size:12px}
+.sheet-warning{font-size:13px;line-height:1.55}
+.level-tile strong{font-size:16px}
+.level-tile small{font-size:11px;line-height:1.45;font-weight:700}
+.level-tile-meta{font-size:10px;letter-spacing:.03em}
+.current-tag{font-size:9px}
+.puzzle-level{font-size:18px}
+.puzzle-level span{font-size:12px}
+.puzzle-stat>span{font-size:11px;letter-spacing:.08em}
+.progress-line{font-size:12px}
+.tile b{font-size:clamp(11px,1.7vw,15px);line-height:1.3}
+.tile small{font-size:9px;letter-spacing:.04em;text-transform:none;font-weight:700}
+.tile-index{font-size:10px;font-weight:700}
+.message{font-size:13px;line-height:1.5}
+.theme-toggle{font-size:12px}
+@media(max-width:520px){
+  .brand-sub{font-size:9px}
+  .sheet-warning{font-size:12px}
+  .level-tile small{font-size:10px}
+  .level-tile-meta{font-size:9px}
+  .puzzle-level{font-size:16px}
+  .puzzle-level span{font-size:11px}
+  .tile{min-height:82px}
+  .tile-empty{min-height:82px}
+  .tile b{font-size:clamp(11px,3vw,13px)}
+  .tile small{font-size:8px}
+  .tile-index{font-size:9px}
+  .message{font-size:12px}
+}
